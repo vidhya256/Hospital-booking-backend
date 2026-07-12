@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <% include navbar %> <!-- Include Navbar -->
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-6 col-lg-4">
+                <!-- Card to display doctor's details -->
+                <div class="card">
+                    <!-- Updated image path to point to the public/images folder -->
+                    <img class="card-img-top" src="/images/<%= doctor.image %>" alt="Doctor image">
+
+                    <div class="card-body">
+                        <h5 class="card-title"><%= doctor.name %></h5> <!-- Doctor's name -->
+                        <p class="card-text"><strong>Contact Number:</strong> <%= doctor.contactnumber %></p> <!-- Contact Number -->
+                        <p class="card-text"><strong>Experience:</strong> <%= doctor.experience %> years</p> <!-- Experience -->
+                        <p class="card-text"><strong>Qualification:</strong> <%= doctor.qualification %></p> <!-- Qualification -->
+                        <p class="card-text"><strong>Department:</strong> <%= doctor.department %></p> <!-- Department -->
+                        <p class="card-text"><strong>Address:</strong> <%= doctor.address %></p> <!-- Address -->
+                        <p class="card-text"><strong>Date Joined:</strong> <%= doctor.date.toLocaleDateString() %></p> <!-- Date Joined -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

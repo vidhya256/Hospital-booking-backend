@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Doctors</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <% include navbar %> <!-- Include Navbar -->
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">List of Doctors</h2>
+
+        <!-- Button to create a new doctor -->
+        <div class="text-right mb-3">
+            <a href="/createdoctor" class="btn btn-success btn-sm">Create New Doctor</a>
+        </div>
+
+        <!-- Table to display the doctors -->
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (doctors && doctors.length > 0) { %>
+                        <% doctors.forEach(function(doctor) { %>
+                            <tr>
+                                <td><%= doctor.name %></td>
+                                <td>
+                                    <!-- Display status as either 'Active' or 'Disabled' -->
+                                    <%= doctor.status ? 'Active' : 'Disabled' %>
+                                </td>
+                                <td>
+                                    <!-- Action buttons for each doctor -->
+                                    <a href="/viewdoctor/<%= doctor._id %>" class="btn btn-primary btn-sm">View</a>
+                                    <a href="/doctoredit/<%= doctor._id %>" class="btn btn-warning btn-sm">Edit</a>
+
+                                    <% if (doctor.status) { %>
+                                        <!-- If the doctor is active, show the disable button -->
+                                        <a href="/disabledoctor/<%= doctor._id %>" class="btn btn-danger btn-sm">Disable</a>
+                                    <% } else { %>
+                                        <!-- If the doctor is disabled, show the enable button -->
+                                        <a href="/enabledoctor/<%= doctor._id %>" class="btn btn-success btn-sm">Enable</a>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="3" class="text-center">No doctors found.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <% include navbar %> <!-- Include Navbar -->
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">EDIT DOCTOR</h2>
+
+        <!-- Edit Form -->
+        <form action="/updateDoctor/<%= doctor._id %>" method="POST" enctype="multipart/form-data">
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" class="form-control" id="name" name="name" value="<%= doctor.name %>" required>
+            </div>
+
+            <!-- Department Field -->
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" class="form-control" id="department" name="department" value="<%= doctor.department %>" required>
+            </div>
+
+            <!-- Qualification Field -->
+            <div class="form-group">
+                <label for="qualification">Qualification</label>
+                <input type="text" class="form-control" id="qualification" name="qualification" value="<%= doctor.qualification %>" required>
+            </div>
+
+            <!-- Experience Field -->
+            <div class="form-group">
+                <label for="experience">Experience (in years)</label>
+                <input type="number" class="form-control" id="experience" name="experience" value="<%= doctor.experience %>" required>
+            </div>
+
+            <!-- Contact Number Field -->
+            <div class="form-group">
+                <label for="contactnum">Contact Number</label>
+                <input type="tel" class="form-control" id="contactnum" name="contactnumber" value="<%= doctor.contactnumber %>" required>
+            </div>
+
+            <!-- File Upload -->
+            <div class="form-group">
+                <label for="fileUpload">Upload File</label>
+                <input type="file" class="form-control" id="fileUpload" name="image">
+            </div>
+
+            <!-- Save Changes Button -->
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+        </form>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
